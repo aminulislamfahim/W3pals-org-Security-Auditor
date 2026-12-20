@@ -13,7 +13,7 @@ function Get-AuditToolCatalog {
             License = $(if ($lic) { $lic.licenseName } else { 'project code (MIT)' })
             LicenseVerified = $(if ($lic) { $lic.verification.date } else { $null })
             Network = $s.network; Integration = $s.integrationStatus
-            Installers = @($s.installers.PSObject.Properties.Name)
+            Installers = @($s.installers.PSObject.Properties | ForEach-Object { $_.Name })
         }
     }
 }
