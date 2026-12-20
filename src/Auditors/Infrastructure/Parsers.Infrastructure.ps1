@@ -1,5 +1,5 @@
 # Parsers for infrastructure-as-code scanners.
-if (-not $script:ParserMap) { $script:ParserMap = @{} }
+if ($null -eq (Get-Variable -Name ParserMap -Scope Script -ErrorAction Ignore)) { $script:ParserMap = @{} }
 
 function ConvertFrom-CheckovOutput {
     # Captured real Checkov JSON. The root is an object, or an array of objects when several frameworks match.
