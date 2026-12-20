@@ -1,0 +1,9 @@
+# Audit output and local tooling must never be committed
+reports/
+w3pals-audit/
+*.mirror/
+.w3pals-auditor/
+*.log
+.env
+.env.*
+!tests/Fixtures/**/*.env
