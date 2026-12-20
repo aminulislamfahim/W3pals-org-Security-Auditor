@@ -1,5 +1,5 @@
 # Parsers for static-analysis scanners.
-if (-not $script:ParserMap) { $script:ParserMap = @{} }
+if ($null -eq (Get-Variable -Name ParserMap -Scope Script -ErrorAction Ignore)) { $script:ParserMap = @{} }
 
 function ConvertFrom-BanditOutput {
     # Captured real Bandit JSON.
