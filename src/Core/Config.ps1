@@ -118,6 +118,11 @@ function Resolve-ToolExecutable {
     foreach ($n in $names) {
         $c = Join-Path (Join-Path $tools 'bin') $n
         if (Test-Path -LiteralPath $c -PathType Leaf) { return $c }
+    foreach ($dir in @(Get-ExtraToolDirs)) {
+        foreach ($n in $names) {
+            $c = Join-Path $dir $n
+            if (Test-Path -LiteralPath $c -PathType Leaf) { return $c }
+        }
     }
     $null
 }
