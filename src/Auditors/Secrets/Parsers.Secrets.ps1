@@ -1,5 +1,5 @@
 # Parsers for secret scanners. Secret values are never copied into the returned hashtables.
-if (-not $script:ParserMap) { $script:ParserMap = @{} }
+if ($null -eq (Get-Variable -Name ParserMap -Scope Script -ErrorAction Ignore)) { $script:ParserMap = @{} }
 
 function ConvertFrom-GitleaksOutput {
     # Gitleaks JSON report keys (RuleID, Description, File, StartLine, Commit, ...) come from the previous classic module.
