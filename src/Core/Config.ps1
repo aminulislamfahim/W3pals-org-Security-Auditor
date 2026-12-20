@@ -5,29 +5,8 @@ function Initialize-W3palsAuditor {
     param([Parameter(Mandatory)][string]$Root)
     $script:W3palsRoot = (Resolve-Path -LiteralPath $Root).Path
     $script:W3palsConfigCache = @{}
-    $script:ExtraToolDirs = $null    
+    $script:ExtraToolDirs = $null
     $script:W3palsRefused = [System.Collections.Generic.List[object]]::new()
-}
-# ---------------------------------------------------------------- availability
-function Get-ExtraToolDirs {
-    <# Folders where pip/go/cargo/gem put programs. They are often NOT on PATH, so a tool that was installed
-       successfully would otherwise be reported as "not installed". Cached for the session. #>
-    if ($script:ExtraToolDirs) { return $script:ExtraToolDirs }
-    $dirs = [System.Collections.Generic.List[string]]::new()
-    $home_ = [Environment]::GetFolderPath('UserProfile')
-    foreach ($d in @((Join-Path $home_ 'go/bin'), (Join-Path $home_ '.cargo/bin'), (Join-Path $home_ '.local/bin'), $env:GOBIN)) { if ($d) { $dirs.Add($d) } }
-    foreach ($py in @('python', 'python3')) {
-        $c = Get-Command $py -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
-        if (-not $c) { continue }
-        try {
-            $base = (& $c.Source -m site --user-base 2>$null | Select-Object -First 1)
-            if ($base) { $dirs.Add((Join-Path $base 'bin')); $dirs.Add((Join-Path $base 'Scripts')) }
-            if ($IsWindows -and $env:APPDATA) { foreach ($d in Get-ChildItem -LiteralPath (Join-Path $env:APPDATA 'Python') -Directory -ErrorAction SilentlyContinue) { $dirs.Add((Join-Path $d.FullName 'Scripts')) } }
-        } catch { }
-        break
-    }
-    $script:ExtraToolDirs = @($dirs | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Container) } | Select-Object -Unique)
-    $script:ExtraToolDirs
 }
 
 function Get-W3palsRoot { $script:W3palsRoot }
@@ -100,12 +79,33 @@ function Get-AuditProfile {
 function Get-AuditProfiles { @((Read-W3palsConfig 'audit-profiles').profiles) }
 
 # ---------------------------------------------------------------- availability
+function Get-ExtraToolDirs {
+    <# Folders where pip/go/cargo/gem put programs. They are often NOT on PATH, so a tool that was installed
+       successfully would otherwise be reported as "not installed". Cached for the session. #>
+    if ($script:ExtraToolDirs) { return $script:ExtraToolDirs }
+    $dirs = [System.Collections.Generic.List[string]]::new()
+    $home_ = [Environment]::GetFolderPath('UserProfile')
+    foreach ($d in @((Join-Path $home_ 'go/bin'), (Join-Path $home_ '.cargo/bin'), (Join-Path $home_ '.local/bin'), $env:GOBIN)) { if ($d) { $dirs.Add($d) } }
+    foreach ($py in @('python', 'python3')) {
+        $c = Get-Command $py -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+        if (-not $c) { continue }
+        try {
+            $base = (& $c.Source -m site --user-base 2>$null | Select-Object -First 1)
+            if ($base) { $dirs.Add((Join-Path $base 'bin')); $dirs.Add((Join-Path $base 'Scripts')) }
+            if ($IsWindows -and $env:APPDATA) { foreach ($d in Get-ChildItem -LiteralPath (Join-Path $env:APPDATA 'Python') -Directory -ErrorAction SilentlyContinue) { $dirs.Add((Join-Path $d.FullName 'Scripts')) } }
+        } catch { }
+        break
+    }
+    $script:ExtraToolDirs = @($dirs | Where-Object { $_ -and (Test-Path -LiteralPath $_ -PathType Container) } | Select-Object -Unique)
+    $script:ExtraToolDirs
+}
+
 function Resolve-ToolExecutable {
     param($Scanner)
     if ($Scanner.builtin) { return 'builtin' }
     $tools = Get-ToolsDir
     $isWin = $IsWindows -or $PSVersionTable.PSEdition -eq 'Desktop'
-        if ($Scanner.toolDirExecutable) {
+    if ($Scanner.toolDirExecutable) {
         $p = Join-Path $tools $Scanner.toolDirExecutable
         foreach ($c in @($p, "$p.cmd", "$p.exe")) { if (Test-Path -LiteralPath $c -PathType Leaf) { return $c } }
     }
@@ -118,6 +118,7 @@ function Resolve-ToolExecutable {
     foreach ($n in $names) {
         $c = Join-Path (Join-Path $tools 'bin') $n
         if (Test-Path -LiteralPath $c -PathType Leaf) { return $c }
+    }
     foreach ($dir in @(Get-ExtraToolDirs)) {
         foreach ($n in $names) {
             $c = Join-Path $dir $n
