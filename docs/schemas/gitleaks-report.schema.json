@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Gitleaks JSON report (array of leaks)",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "RuleID": {"type": "string"}, "Description": {"type": "string"},
+      "StartLine": {"type": "integer"}, "EndLine": {"type": "integer"},
+      "StartColumn": {"type": "integer"}, "EndColumn": {"type": "integer"},
+      "Match": {"type": "string", "description": "Redacted when run with --redact. Never read by this tool."},
+      "Secret": {"type": "string", "description": "Redacted when run with --redact. Never read by this tool."},
+      "File": {"type": "string"}, "Commit": {"type": "string"}, "Entropy": {"type": "number"},
+      "Author": {"type": "string"}, "Email": {"type": "string"}, "Date": {"type": "string"},
+      "Message": {"type": "string"}, "Tags": {"type": "array", "items": {"type": "string"}},
+      "Fingerprint": {"type": "string"}
+    },
+    "required": ["RuleID", "File"]
+  }
+}

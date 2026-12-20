@@ -1,0 +1,5 @@
+﻿Repository,ScannerId,ScannerName,Category,Status,Version,Targets,Findings,Seconds,Reason,IntegrationStatus
+example-org/demo-api,pip-audit,pip-audit,Dependencies,success_with_findings,x,1,1,1.0,,fixture-captured
+example-org/demo-api,gitleaks,Gitleaks,Secrets,success_with_findings,x,1,1,1.0,,documentation-based
+example-org/demo-api,bandit,Bandit,SAST,success_with_findings,x,1,1,1.0,,fixture-captured
+example-org/demo-api,trivy-config,Trivy (config),Infrastructure,not_installed,,0,0,0,trivy not found on PATH,documentation-based

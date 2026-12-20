@@ -1,0 +1,61 @@
+# W3pals starter rules - authored for this project (MIT, same as the repository).
+# These are intentionally small. They are NOT derived from the Semgrep registry
+# rules, which are under the Semgrep Rules License v1.0 and are not used here.
+rules:
+  - id: w3pals-js-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: eval() executes dynamic code. Avoid it or validate input strictly.
+    pattern: eval(...)
+    metadata: {cwe: ["CWE-95"], confidence: HIGH, category: security}
+  - id: w3pals-js-child-process-exec-concat
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: child_process.exec with a concatenated command string can allow command injection.
+    patterns:
+      - pattern-either:
+          - pattern: $CP.exec($A + $B, ...)
+          - pattern: $CP.execSync($A + $B, ...)
+    metadata: {cwe: ["CWE-78"], confidence: MEDIUM, category: security}
+  - id: w3pals-js-innerhtml-assign
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: Assigning to innerHTML can lead to cross-site scripting.
+    pattern: $X.innerHTML = $Y
+    metadata: {cwe: ["CWE-79"], confidence: LOW, category: security}
+  - id: w3pals-py-subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: subprocess call with shell=True.
+    pattern: subprocess.$F(..., shell=True, ...)
+    metadata: {cwe: ["CWE-78"], confidence: HIGH, category: security}
+  - id: w3pals-py-yaml-load
+    languages: [python]
+    severity: WARNING
+    message: yaml.load without a safe loader can construct arbitrary objects.
+    pattern: yaml.load($X)
+    metadata: {cwe: ["CWE-502"], confidence: MEDIUM, category: security}
+  - id: w3pals-php-eval
+    languages: [php]
+    severity: ERROR
+    message: eval() executes dynamic code.
+    pattern: eval(...)
+    metadata: {cwe: ["CWE-95"], confidence: HIGH, category: security}
+  - id: w3pals-go-exec-command-var
+    languages: [go]
+    severity: WARNING
+    message: exec.Command with a variable argument; verify it is not attacker controlled.
+    pattern: exec.Command($X, ...)
+    metadata: {cwe: ["CWE-78"], confidence: LOW, category: security}
+  - id: w3pals-ruby-eval
+    languages: [ruby]
+    severity: ERROR
+    message: eval executes dynamic code.
+    pattern: eval(...)
+    metadata: {cwe: ["CWE-95"], confidence: HIGH, category: security}
+  - id: w3pals-java-runtime-exec
+    languages: [java]
+    severity: WARNING
+    message: Runtime.exec with a dynamic command.
+    pattern: Runtime.getRuntime().exec($X)
+    metadata: {cwe: ["CWE-78"], confidence: LOW, category: security}

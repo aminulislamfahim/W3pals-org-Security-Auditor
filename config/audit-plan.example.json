@@ -1,0 +1,9 @@
+{
+  "organization": "YOUR-ORG",
+  "scope": "active",
+  "profile": "standard",
+  "repositories": {
+    "api-service": { "profile": "full" },
+    "marketing-site": { "scanners": ["gitleaks", "osv-scanner", "w3pals-nextjs-config"] }
+  }
+}

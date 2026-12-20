@@ -1,0 +1,442 @@
+{
+  "schemaVersion": 1,
+  "confidence": {
+    "high": "A manifest or lockfile plus a corroborating file or dependency",
+    "medium": "A single manifest or config file",
+    "low": "Only a source file extension"
+  },
+  "technologies": [
+    {
+      "id": "javascript",
+      "label": "JavaScript / Node.js",
+      "evidence": [
+        {
+          "file": "package.json",
+          "weight": "medium"
+        },
+        {
+          "file": "package-lock.json",
+          "weight": "high"
+        },
+        {
+          "file": "pnpm-lock.yaml",
+          "weight": "high"
+        },
+        {
+          "file": "yarn.lock",
+          "weight": "high"
+        },
+        {
+          "glob": "*.js",
+          "weight": "low"
+        }
+      ]
+    },
+    {
+      "id": "typescript",
+      "label": "TypeScript",
+      "evidence": [
+        {
+          "file": "tsconfig.json",
+          "weight": "medium"
+        },
+        {
+          "glob": "*.ts",
+          "weight": "low"
+        },
+        {
+          "dependency": "typescript",
+          "weight": "medium"
+        }
+      ]
+    },
+    {
+      "id": "nextjs",
+      "label": "Next.js",
+      "evidence": [
+        {
+          "dependency": "next",
+          "weight": "high"
+        },
+        {
+          "file": "next.config.js",
+          "weight": "medium"
+        },
+        {
+          "file": "next.config.mjs",
+          "weight": "medium"
+        },
+        {
+          "file": "next.config.ts",
+          "weight": "medium"
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "label": "React",
+      "evidence": [
+        {
+          "dependency": "react",
+          "weight": "high"
+        }
+      ]
+    },
+    {
+      "id": "vue",
+      "label": "Vue",
+      "evidence": [
+        {
+          "dependency": "vue",
+          "weight": "high"
+        }
+      ]
+    },
+    {
+      "id": "angular",
+      "label": "Angular",
+      "evidence": [
+        {
+          "dependency": "@angular/core",
+          "weight": "high"
+        },
+        {
+          "file": "angular.json",
+          "weight": "medium"
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "evidence": [
+        {
+          "file": "requirements.txt",
+          "weight": "medium"
+        },
+        {
+          "file": "pyproject.toml",
+          "weight": "medium"
+        },
+        {
+          "file": "Pipfile",
+          "weight": "medium"
+        },
+        {
+          "file": "poetry.lock",
+          "weight": "high"
+        },
+        {
+          "glob": "*.py",
+          "weight": "low"
+        }
+      ]
+    },
+    {
+      "id": "django",
+      "label": "Django",
+      "evidence": [
+        {
+          "pydep": "django",
+          "weight": "high"
+        },
+        {
+          "file": "manage.py",
+          "weight": "medium"
+        }
+      ]
+    },
+    {
+      "id": "flask",
+      "label": "Flask",
+      "evidence": [
+        {
+          "pydep": "flask",
+          "weight": "high"
+        }
+      ]
+    },
+    {
+      "id": "fastapi",
+      "label": "FastAPI",
+      "evidence": [
+        {
+          "pydep": "fastapi",
+          "weight": "high"
+        }
+      ]
+    },
+    {
+      "id": "php",
+      "label": "PHP",
+      "evidence": [
+        {
+          "file": "composer.json",
+          "weight": "medium"
+        },
+        {
+          "file": "composer.lock",
+          "weight": "high"
+        },
+        {
+          "glob": "*.php",
+          "weight": "low"
+        }
+      ]
+    },
+    {
+      "id": "laravel",
+      "label": "Laravel",
+      "evidence": [
+        {
+          "phpdep": "laravel/framework",
+          "weight": "high"
+        },
+        {
+          "file": "artisan",
+          "weight": "medium"
+        }
+      ]
+    },
+    {
+      "id": "symfony",
+      "label": "Symfony",
+      "evidence": [
+        {
+          "phpdep": "symfony/framework-bundle",
+          "weight": "high"
+        },
+        {
+          "phpdep": "symfony/http-kernel",
+          "weight": "medium"
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "label": "Go",
+      "evidence": [
+        {
+          "file": "go.mod",
+          "weight": "high"
+        },
+        {
+          "file": "go.sum",
+          "weight": "high"
+        },
+        {
+          "glob": "*.go",
+          "weight": "low"
+        }
+      ]
+    },
+    {
+      "id": "rust",
+      "label": "Rust",
+      "evidence": [
+        {
+          "file": "Cargo.toml",
+          "weight": "medium"
+        },
+        {
+          "file": "Cargo.lock",
+          "weight": "high"
+        }
+      ]
+    },
+    {
+      "id": "java",
+      "label": "Java",
+      "evidence": [
+        {
+          "file": "pom.xml",
+          "weight": "high"
+        },
+        {
+          "file": "build.gradle",
+          "weight": "high"
+        },
+        {
+          "file": "build.gradle.kts",
+          "weight": "high"
+        },
+        {
+          "glob": "*.java",
+          "weight": "low"
+        }
+      ]
+    },
+    {
+      "id": "spring",
+      "label": "Spring",
+      "evidence": [
+        {
+          "textMatch": {
+            "file": "pom.xml",
+            "pattern": "org\\.springframework"
+          },
+          "weight": "high"
+        },
+        {
+          "textMatch": {
+            "file": "build.gradle",
+            "pattern": "org\\.springframework"
+          },
+          "weight": "high"
+        }
+      ]
+    },
+    {
+      "id": "ruby",
+      "label": "Ruby",
+      "evidence": [
+        {
+          "file": "Gemfile",
+          "weight": "medium"
+        },
+        {
+          "file": "Gemfile.lock",
+          "weight": "high"
+        },
+        {
+          "glob": "*.rb",
+          "weight": "low"
+        }
+      ]
+    },
+    {
+      "id": "rails",
+      "label": "Rails",
+      "evidence": [
+        {
+          "textMatch": {
+            "file": "Gemfile",
+            "pattern": "gem\\s+['\"]rails['\"]"
+          },
+          "weight": "high"
+        },
+        {
+          "file": "config/application.rb",
+          "weight": "medium"
+        }
+      ]
+    },
+    {
+      "id": "docker",
+      "label": "Docker",
+      "evidence": [
+        {
+          "file": "Dockerfile",
+          "weight": "high"
+        },
+        {
+          "glob": "Dockerfile.*",
+          "weight": "high"
+        },
+        {
+          "file": "docker-compose.yml",
+          "weight": "medium"
+        },
+        {
+          "file": "compose.yaml",
+          "weight": "medium"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "label": "Kubernetes",
+      "evidence": [
+        {
+          "textMatch": {
+            "glob": "*.yaml",
+            "pattern": "^kind:\\s*(Deployment|Pod|StatefulSet|DaemonSet|Service|Ingress)\\b"
+          },
+          "weight": "high"
+        },
+        {
+          "file": "Chart.yaml",
+          "weight": "medium"
+        }
+      ]
+    },
+    {
+      "id": "helm",
+      "label": "Helm",
+      "evidence": [
+        {
+          "file": "Chart.yaml",
+          "weight": "high"
+        }
+      ]
+    },
+    {
+      "id": "terraform",
+      "label": "Terraform",
+      "evidence": [
+        {
+          "glob": "*.tf",
+          "weight": "high"
+        },
+        {
+          "file": ".terraform.lock.hcl",
+          "weight": "high"
+        }
+      ]
+    },
+    {
+      "id": "cloudformation",
+      "label": "CloudFormation",
+      "evidence": [
+        {
+          "textMatch": {
+            "glob": "*.yaml",
+            "pattern": "AWSTemplateFormatVersion"
+          },
+          "weight": "high"
+        },
+        {
+          "textMatch": {
+            "glob": "*.json",
+            "pattern": "AWSTemplateFormatVersion"
+          },
+          "weight": "high"
+        }
+      ]
+    },
+    {
+      "id": "iac",
+      "label": "Other IaC",
+      "evidence": [
+        {
+          "glob": "*.bicep",
+          "weight": "high"
+        },
+        {
+          "file": "playbook.yml",
+          "weight": "low"
+        },
+        {
+          "file": "serverless.yml",
+          "weight": "medium"
+        }
+      ]
+    }
+  ],
+  "impliedBy": {
+    "iac": [
+      "terraform",
+      "cloudformation",
+      "kubernetes",
+      "docker",
+      "helm"
+    ],
+    "javascript": [
+      "nextjs",
+      "react",
+      "vue",
+      "angular",
+      "typescript"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "W3pals audit plan",
+  "type": "object",
+  "properties": {
+    "organization": {"type": "string"},
+    "scope": {"enum": ["all", "active", "archived", "custom"]},
+    "profile": {"type": "string"},
+    "repositories": {
+      "type": "object",
+      "additionalProperties": {"type": "object", "properties": {"profile": {"type": "string"}, "scanners": {"type": "array", "items": {"type": "string"}}}}
+    }
+  }
+}

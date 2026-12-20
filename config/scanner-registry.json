@@ -1,0 +1,1282 @@
+{
+  "schemaVersion": 1,
+  "placeholders": [
+    "{source}",
+    "{mirror}",
+    "{outFile}",
+    "{outDir}",
+    "{targetFile}",
+    "{targetDir}",
+    "{classDir}",
+    "{repoUrl}",
+    "{org}",
+    "{semgrepRules}",
+    "{eslintConfig}"
+  ],
+  "integrationStatusLegend": {
+    "fixture-captured": "Native output of the real tool was captured on synthetic fixtures; the PowerShell parser was written against it but has not been executed (no PowerShell in the build environment).",
+    "documentation-based": "Arguments and output shape come from documentation only; the tool was not run during development.",
+    "implemented-unexecuted": "PowerShell code written, never executed.",
+    "runner-only-parser-not-implemented": "The scanner is launched and its raw report is saved, but no parser exists; results are reported as failed, never as clean."
+  },
+  "scanners": [
+    {
+      "id": "osv-scanner",
+      "name": "OSV-Scanner",
+      "category": "Dependencies",
+      "executable": "osv-scanner",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "javascript",
+        "python",
+        "go",
+        "rust",
+        "php",
+        "ruby",
+        "java"
+      ],
+      "languages": [],
+      "runMode": "repo",
+      "targetFiles": [],
+      "args": [
+        "scan",
+        "source",
+        "--recursive",
+        "--format",
+        "json",
+        "--output-file",
+        "{outFile}",
+        "{source}"
+      ],
+      "outputMode": "file",
+      "parser": "osv-scanner",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1
+      ],
+      "timeoutSeconds": 600,
+      "network": "advisory-lookup",
+      "licenseRef": "osv-scanner",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "go": {
+          "module": "github.com/google/osv-scanner/v2/cmd/osv-scanner@latest"
+        },
+        "brew": {
+          "formula": "osv-scanner"
+        },
+        "winget": {
+          "id": "Google.OSVScanner"
+        },
+        "github-release": {
+          "repo": "google/osv-scanner"
+        }
+      },
+      "notApplicableExitCodes": [
+        128
+      ]
+    },
+    {
+      "id": "trivy-vuln",
+      "name": "Trivy (dependency vulnerabilities)",
+      "category": "Dependencies",
+      "executable": "trivy",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "javascript",
+        "python",
+        "go",
+        "rust",
+        "php",
+        "ruby",
+        "java"
+      ],
+      "languages": [],
+      "runMode": "repo",
+      "targetFiles": [],
+      "args": [
+        "fs",
+        "--scanners",
+        "vuln",
+        "--format",
+        "json",
+        "--output",
+        "{outFile}",
+        "--no-progress",
+        "--quiet",
+        "{source}"
+      ],
+      "outputMode": "file",
+      "parser": "trivy-vuln",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [],
+      "timeoutSeconds": 600,
+      "network": "advisory-lookup",
+      "licenseRef": "trivy",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "brew": {
+          "formula": "trivy"
+        },
+        "winget": {
+          "id": "AquaSecurity.Trivy"
+        },
+        "github-release": {
+          "repo": "aquasecurity/trivy"
+        }
+      },
+      "findingsFromOutput": true
+    },
+    {
+      "id": "grype",
+      "name": "Grype",
+      "category": "Dependencies",
+      "executable": "grype",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "javascript",
+        "python",
+        "go",
+        "rust",
+        "php",
+        "ruby",
+        "java"
+      ],
+      "languages": [],
+      "runMode": "repo",
+      "targetFiles": [],
+      "args": [
+        "dir:{source}",
+        "-o",
+        "json"
+      ],
+      "outputMode": "stdout",
+      "parser": "grype",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [],
+      "timeoutSeconds": 600,
+      "network": "advisory-lookup",
+      "licenseRef": "grype",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "brew": {
+          "formula": "grype"
+        },
+        "github-release": {
+          "repo": "anchore/grype"
+        }
+      },
+      "env": {
+        "GRYPE_CHECK_FOR_APP_UPDATE": "false"
+      },
+      "findingsFromOutput": true
+    },
+    {
+      "id": "npm-audit",
+      "name": "npm audit",
+      "category": "Dependencies",
+      "executable": "npm",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "javascript"
+      ],
+      "languages": [],
+      "runMode": "perLockfileDir",
+      "targetFiles": [
+        "package-lock.json",
+        "npm-shrinkwrap.json"
+      ],
+      "args": [
+        "audit",
+        "--json",
+        "--package-lock-only"
+      ],
+      "outputMode": "stdout",
+      "parser": "npm-audit",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1
+      ],
+      "timeoutSeconds": 600,
+      "network": "advisory-lookup",
+      "licenseRef": "npm-audit",
+      "integrationStatus": "fixture-captured",
+      "installers": {
+        "bundled": {
+          "with": "nodejs"
+        }
+      }
+    },
+    {
+      "id": "pnpm-audit",
+      "name": "pnpm audit",
+      "category": "Dependencies",
+      "executable": "pnpm",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "javascript"
+      ],
+      "languages": [],
+      "runMode": "perLockfileDir",
+      "targetFiles": [
+        "pnpm-lock.yaml"
+      ],
+      "args": [
+        "audit",
+        "--json"
+      ],
+      "outputMode": "stdout",
+      "parser": "npm-audit",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1
+      ],
+      "timeoutSeconds": 600,
+      "network": "advisory-lookup",
+      "licenseRef": "pnpm-audit",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "npm": {
+          "package": "pnpm"
+        }
+      },
+      "parserNote": "pnpm audit --json uses the npm audit v1 advisory shape; the shared parser handles both the v1 'advisories' map and the v2 'vulnerabilities' map. Only the v2 shape was captured here."
+    },
+    {
+      "id": "yarn-audit",
+      "name": "yarn audit (v1)",
+      "category": "Dependencies",
+      "executable": "yarn",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "javascript"
+      ],
+      "languages": [],
+      "runMode": "perLockfileDir",
+      "targetFiles": [
+        "yarn.lock"
+      ],
+      "args": [
+        "audit",
+        "--json"
+      ],
+      "outputMode": "stdout",
+      "parser": "yarn-audit",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "timeoutSeconds": 600,
+      "network": "advisory-lookup",
+      "licenseRef": "yarn-audit",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "npm": {
+          "package": "yarn@1"
+        }
+      },
+      "requiresMajorVersion": 1
+    },
+    {
+      "id": "pip-audit",
+      "name": "pip-audit",
+      "category": "Dependencies",
+      "executable": "pip-audit",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "python"
+      ],
+      "languages": [],
+      "runMode": "perTargetFile",
+      "targetFiles": [
+        "requirements.txt",
+        "requirements-prod.txt",
+        "requirements/base.txt",
+        "requirements/prod.txt"
+      ],
+      "args": [
+        "-r",
+        "{targetFile}",
+        "--no-deps",
+        "--disable-pip",
+        "-f",
+        "json",
+        "-o",
+        "{outFile}"
+      ],
+      "outputMode": "file",
+      "parser": "pip-audit",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1
+      ],
+      "timeoutSeconds": 600,
+      "network": "advisory-lookup",
+      "licenseRef": "pip-audit",
+      "integrationStatus": "fixture-captured",
+      "installers": {
+        "pipx": {
+          "package": "pip-audit"
+        },
+        "pip": {
+          "package": "pip-audit"
+        }
+      }
+    },
+    {
+      "id": "cargo-audit",
+      "name": "cargo-audit",
+      "category": "Dependencies",
+      "executable": "cargo-audit",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "rust"
+      ],
+      "languages": [],
+      "runMode": "perLockfileDir",
+      "targetFiles": [
+        "Cargo.lock"
+      ],
+      "args": [
+        "audit",
+        "--json",
+        "--file",
+        "Cargo.lock"
+      ],
+      "outputMode": "stdout",
+      "parser": "cargo-audit",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1
+      ],
+      "timeoutSeconds": 600,
+      "network": "advisory-lookup",
+      "licenseRef": "cargo-audit",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "cargo": {
+          "crate": "cargo-audit"
+        }
+      }
+    },
+    {
+      "id": "govulncheck",
+      "name": "govulncheck",
+      "category": "Dependencies",
+      "executable": "govulncheck",
+      "versionArgs": [
+        "-version"
+      ],
+      "technologies": [
+        "go"
+      ],
+      "languages": [],
+      "runMode": "perLockfileDir",
+      "targetFiles": [
+        "go.mod"
+      ],
+      "args": [
+        "-format",
+        "json",
+        "./..."
+      ],
+      "outputMode": "stdout",
+      "parser": "govulncheck",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1
+      ],
+      "timeoutSeconds": 600,
+      "network": "advisory-lookup",
+      "licenseRef": "govulncheck",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "go": {
+          "module": "golang.org/x/vuln/cmd/govulncheck@latest"
+        }
+      },
+      "requiresBuildToolchain": true
+    },
+    {
+      "id": "composer-audit",
+      "name": "Composer audit",
+      "category": "Dependencies",
+      "executable": "composer",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "php"
+      ],
+      "languages": [],
+      "runMode": "perLockfileDir",
+      "targetFiles": [
+        "composer.lock"
+      ],
+      "args": [
+        "audit",
+        "--format=json",
+        "--locked",
+        "--no-plugins",
+        "--no-scripts"
+      ],
+      "outputMode": "stdout",
+      "parser": "composer-audit",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1
+      ],
+      "timeoutSeconds": 600,
+      "network": "advisory-lookup",
+      "licenseRef": "composer-audit",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "manual": {
+          "url": "https://getcomposer.org/download/"
+        }
+      }
+    },
+    {
+      "id": "bundler-audit",
+      "name": "bundler-audit",
+      "category": "Dependencies",
+      "executable": "bundler-audit",
+      "versionArgs": [
+        "version"
+      ],
+      "technologies": [
+        "ruby"
+      ],
+      "languages": [],
+      "runMode": "perLockfileDir",
+      "targetFiles": [
+        "Gemfile.lock"
+      ],
+      "args": [
+        "check",
+        "--format",
+        "json"
+      ],
+      "outputMode": "stdout",
+      "parser": "bundler-audit",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1
+      ],
+      "timeoutSeconds": 600,
+      "network": "advisory-lookup",
+      "licenseRef": "bundler-audit",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "gem": {
+          "name": "bundler-audit"
+        }
+      }
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "category": "Secrets",
+      "executable": "gitleaks",
+      "versionArgs": [
+        "version"
+      ],
+      "technologies": [
+        "any"
+      ],
+      "languages": [],
+      "runMode": "mirror",
+      "targetFiles": [],
+      "args": [
+        "git",
+        "--no-banner",
+        "--redact",
+        "--exit-code",
+        "2",
+        "--report-format",
+        "json",
+        "--report-path",
+        "{outFile}",
+        "--log-level",
+        "warn",
+        "{mirror}"
+      ],
+      "outputMode": "file",
+      "parser": "gitleaks",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        2
+      ],
+      "timeoutSeconds": 600,
+      "network": "none",
+      "licenseRef": "gitleaks",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "brew": {
+          "formula": "gitleaks"
+        },
+        "winget": {
+          "id": "Gitleaks.Gitleaks"
+        },
+        "github-release": {
+          "repo": "gitleaks/gitleaks"
+        }
+      },
+      "scansHistory": true
+    },
+    {
+      "id": "trufflehog",
+      "name": "TruffleHog (verification off)",
+      "category": "Secrets",
+      "executable": "trufflehog",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "any"
+      ],
+      "languages": [],
+      "runMode": "mirror",
+      "targetFiles": [],
+      "args": [
+        "git",
+        "file://{mirror}",
+        "--json",
+        "--no-verification",
+        "--no-update",
+        "--no-color"
+      ],
+      "outputMode": "stdout",
+      "parser": "trufflehog",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [],
+      "timeoutSeconds": 600,
+      "network": "none",
+      "licenseRef": "trufflehog",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "brew": {
+          "formula": "trufflehog"
+        },
+        "github-release": {
+          "repo": "trufflesecurity/trufflehog"
+        }
+      },
+      "rawOutputSensitive": true,
+      "findingsFromOutput": true,
+      "scansHistory": true
+    },
+    {
+      "id": "detect-secrets",
+      "name": "detect-secrets (verification off)",
+      "category": "Secrets",
+      "executable": "detect-secrets",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "any"
+      ],
+      "languages": [],
+      "runMode": "source",
+      "targetFiles": [],
+      "args": [
+        "scan",
+        "--all-files",
+        "--no-verify",
+        "."
+      ],
+      "outputMode": "stdout",
+      "parser": "detect-secrets",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [],
+      "timeoutSeconds": 600,
+      "network": "none",
+      "licenseRef": "detect-secrets",
+      "integrationStatus": "fixture-captured",
+      "installers": {
+        "pipx": {
+          "package": "detect-secrets"
+        },
+        "pip": {
+          "package": "detect-secrets"
+        }
+      },
+      "cwd": "{source}",
+      "findingsFromOutput": true,
+      "scansHistory": false
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep CE (own rules only)",
+      "category": "SAST",
+      "executable": "semgrep",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "javascript",
+        "typescript",
+        "python",
+        "go",
+        "java",
+        "php",
+        "ruby"
+      ],
+      "languages": [],
+      "runMode": "source",
+      "targetFiles": [],
+      "args": [
+        "scan",
+        "--config",
+        "{semgrepRules}",
+        "--metrics=off",
+        "--disable-version-check",
+        "--no-git-ignore",
+        "--json",
+        "--output",
+        "{outFile}",
+        "--quiet",
+        "{source}"
+      ],
+      "outputMode": "file",
+      "parser": "semgrep",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [],
+      "timeoutSeconds": 600,
+      "network": "none",
+      "licenseRef": "semgrep",
+      "integrationStatus": "fixture-captured",
+      "installers": {
+        "pipx": {
+          "package": "semgrep"
+        },
+        "pip": {
+          "package": "semgrep"
+        }
+      },
+      "findingsFromOutput": true
+    },
+    {
+      "id": "bandit",
+      "name": "Bandit",
+      "category": "SAST",
+      "executable": "bandit",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "python"
+      ],
+      "languages": [],
+      "runMode": "source",
+      "targetFiles": [],
+      "args": [
+        "-r",
+        "{source}",
+        "-f",
+        "json",
+        "-o",
+        "{outFile}",
+        "-q"
+      ],
+      "outputMode": "file",
+      "parser": "bandit",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1
+      ],
+      "timeoutSeconds": 600,
+      "network": "none",
+      "licenseRef": "bandit",
+      "integrationStatus": "fixture-captured",
+      "installers": {
+        "pipx": {
+          "package": "bandit"
+        },
+        "pip": {
+          "package": "bandit"
+        }
+      }
+    },
+    {
+      "id": "ruff",
+      "name": "Ruff (security rules)",
+      "category": "SAST",
+      "executable": "ruff",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "python"
+      ],
+      "languages": [],
+      "runMode": "source",
+      "targetFiles": [],
+      "args": [
+        "check",
+        "--select",
+        "S",
+        "--isolated",
+        "--no-cache",
+        "--output-format",
+        "json",
+        "{source}"
+      ],
+      "outputMode": "stdout",
+      "parser": "ruff",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1
+      ],
+      "timeoutSeconds": 600,
+      "network": "none",
+      "licenseRef": "ruff",
+      "integrationStatus": "fixture-captured",
+      "installers": {
+        "pipx": {
+          "package": "ruff"
+        },
+        "pip": {
+          "package": "ruff"
+        }
+      }
+    },
+    {
+      "id": "eslint-security",
+      "name": "ESLint security plugins",
+      "category": "SAST",
+      "executable": "eslint",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "javascript",
+        "typescript"
+      ],
+      "languages": [],
+      "runMode": "source",
+      "targetFiles": [],
+      "args": [
+        "--no-config-lookup",
+        "-c",
+        "{eslintConfig}",
+        "--format",
+        "json",
+        "--no-warn-ignored",
+        "."
+      ],
+      "outputMode": "stdout",
+      "parser": "eslint",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1
+      ],
+      "timeoutSeconds": 600,
+      "network": "none",
+      "licenseRef": "eslint-security",
+      "integrationStatus": "fixture-captured",
+      "installers": {
+        "npm-local": {
+          "dir": "eslint",
+          "packages": [
+            "eslint@9",
+            "eslint-plugin-security",
+            "eslint-plugin-no-unsanitized"
+          ]
+        }
+      },
+      "cwd": "{source}",
+      "toolDirExecutable": "eslint/node_modules/.bin/eslint"
+    },
+    {
+      "id": "pmd",
+      "name": "PMD (Java security rules)",
+      "category": "SAST",
+      "executable": "pmd",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "java"
+      ],
+      "languages": [],
+      "runMode": "source",
+      "targetFiles": [],
+      "args": [
+        "check",
+        "-d",
+        "{source}",
+        "-R",
+        "category/java/security.xml",
+        "-f",
+        "json",
+        "-r",
+        "{outFile}",
+        "--no-cache",
+        "--no-progress"
+      ],
+      "outputMode": "file",
+      "parser": "pmd",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        4
+      ],
+      "timeoutSeconds": 600,
+      "network": "none",
+      "licenseRef": "pmd",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "github-release": {
+          "repo": "pmd/pmd"
+        },
+        "brew": {
+          "formula": "pmd"
+        }
+      },
+      "requiresJava": true
+    },
+    {
+      "id": "spotbugs",
+      "name": "SpotBugs (prebuilt classes only)",
+      "category": "SAST",
+      "executable": "spotbugs",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "java"
+      ],
+      "languages": [],
+      "runMode": "classDir",
+      "targetFiles": [],
+      "args": [
+        "-textui",
+        "-xml:withMessages",
+        "-output",
+        "{outFile}",
+        "{classDir}"
+      ],
+      "outputMode": "file",
+      "parser": "spotbugs",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [],
+      "timeoutSeconds": 600,
+      "network": "none",
+      "licenseRef": "spotbugs",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "brew": {
+          "formula": "spotbugs"
+        },
+        "github-release": {
+          "repo": "spotbugs/spotbugs"
+        }
+      },
+      "requiresJava": true,
+      "classDirCandidates": [
+        "target/classes",
+        "build/classes/java/main"
+      ],
+      "findingsFromOutput": true
+    },
+    {
+      "id": "checkov",
+      "name": "Checkov",
+      "category": "Infrastructure",
+      "executable": "checkov",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "terraform",
+        "cloudformation",
+        "kubernetes",
+        "docker",
+        "helm",
+        "iac"
+      ],
+      "languages": [],
+      "runMode": "source",
+      "targetFiles": [],
+      "args": [
+        "-d",
+        "{source}",
+        "--compact",
+        "--quiet",
+        "-o",
+        "json",
+        "--skip-download"
+      ],
+      "outputMode": "stdout",
+      "parser": "checkov",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1
+      ],
+      "timeoutSeconds": 600,
+      "network": "none",
+      "licenseRef": "checkov",
+      "integrationStatus": "fixture-captured",
+      "installers": {
+        "pipx": {
+          "package": "checkov"
+        },
+        "pip": {
+          "package": "checkov"
+        }
+      },
+      "env": {
+        "BC_SKIP_MAPPING": "TRUE",
+        "CHECKOV_RUN_SCA_PACKAGE_SCAN_V2": "false"
+      }
+    },
+    {
+      "id": "trivy-config",
+      "name": "Trivy (misconfiguration)",
+      "category": "Infrastructure",
+      "executable": "trivy",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "terraform",
+        "cloudformation",
+        "kubernetes",
+        "docker",
+        "helm",
+        "iac"
+      ],
+      "languages": [],
+      "runMode": "source",
+      "targetFiles": [],
+      "args": [
+        "config",
+        "--format",
+        "json",
+        "--output",
+        "{outFile}",
+        "--quiet",
+        "--no-progress",
+        "{source}"
+      ],
+      "outputMode": "file",
+      "parser": "trivy-config",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [],
+      "timeoutSeconds": 600,
+      "network": "none",
+      "licenseRef": "trivy-config",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "brew": {
+          "formula": "trivy"
+        },
+        "winget": {
+          "id": "AquaSecurity.Trivy"
+        },
+        "github-release": {
+          "repo": "aquasecurity/trivy"
+        }
+      },
+      "findingsFromOutput": true
+    },
+    {
+      "id": "kics",
+      "name": "KICS",
+      "category": "Infrastructure",
+      "executable": "kics",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "terraform",
+        "cloudformation",
+        "kubernetes",
+        "docker",
+        "helm",
+        "iac"
+      ],
+      "languages": [],
+      "runMode": "source",
+      "targetFiles": [],
+      "args": [
+        "scan",
+        "-p",
+        "{source}",
+        "-o",
+        "{outDir}",
+        "--report-formats",
+        "json",
+        "--output-name",
+        "kics",
+        "--no-progress",
+        "--ignore-on-exit",
+        "results"
+      ],
+      "outputMode": "dirFile",
+      "parser": "kics",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [],
+      "timeoutSeconds": 600,
+      "network": "none",
+      "licenseRef": "kics",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "brew": {
+          "formula": "kics"
+        },
+        "github-release": {
+          "repo": "Checkmarx/kics"
+        }
+      },
+      "outputFileName": "kics.json",
+      "findingsFromOutput": true,
+      "needsQueryAssets": true
+    },
+    {
+      "id": "scorecard",
+      "name": "OpenSSF Scorecard",
+      "category": "GitHub",
+      "executable": "scorecard",
+      "versionArgs": [
+        "version"
+      ],
+      "technologies": [
+        "github"
+      ],
+      "languages": [],
+      "runMode": "remoteRepo",
+      "targetFiles": [],
+      "args": [
+        "--repo={repoUrl}",
+        "--format=json",
+        "--output={outFile}"
+      ],
+      "outputMode": "file",
+      "parser": "scorecard",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [],
+      "timeoutSeconds": 600,
+      "network": "github-api",
+      "licenseRef": "scorecard",
+      "integrationStatus": "documentation-based",
+      "installers": {
+        "brew": {
+          "formula": "scorecard"
+        },
+        "github-release": {
+          "repo": "ossf/scorecard"
+        },
+        "go": {
+          "module": "github.com/ossf/scorecard/v5@latest"
+        }
+      },
+      "tokenEnv": "GITHUB_AUTH_TOKEN",
+      "findingsFromOutput": true
+    },
+    {
+      "id": "legitify",
+      "name": "Legitify",
+      "category": "GitHub",
+      "executable": "legitify",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "github"
+      ],
+      "languages": [],
+      "runMode": "org",
+      "targetFiles": [],
+      "args": [
+        "analyze",
+        "--org",
+        "{org}",
+        "--output-format",
+        "json",
+        "--output-file",
+        "{outFile}"
+      ],
+      "outputMode": "file",
+      "parser": "legitify",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [],
+      "timeoutSeconds": 600,
+      "network": "github-api",
+      "licenseRef": "legitify",
+      "integrationStatus": "runner-only-parser-not-implemented",
+      "installers": {
+        "brew": {
+          "formula": "legitify"
+        },
+        "github-release": {
+          "repo": "Legit-Labs/legitify"
+        }
+      },
+      "tokenEnv": "SCM_TOKEN",
+      "findingsFromOutput": true,
+      "elevatedToken": true
+    },
+    {
+      "id": "w3pals-node-hygiene",
+      "name": "W3pals Node.js hygiene checks",
+      "category": "Dependencies",
+      "executable": "builtin",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "javascript"
+      ],
+      "languages": [],
+      "runMode": "builtin",
+      "targetFiles": [],
+      "args": [],
+      "outputMode": "stdout",
+      "parser": "builtin",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1
+      ],
+      "timeoutSeconds": 600,
+      "network": "none",
+      "licenseRef": "builtin",
+      "integrationStatus": "implemented-unexecuted",
+      "installers": {},
+      "entryFunction": "Invoke-NodeJsAudit",
+      "builtin": true,
+      "notes": "Own code (src/Audit.NodeJs.ps1). Reads Node EOL data from endoflife.date with an embedded fallback."
+    },
+    {
+      "id": "w3pals-nextjs-config",
+      "name": "W3pals Next.js config checks",
+      "category": "SAST",
+      "executable": "builtin",
+      "versionArgs": [
+        "--version"
+      ],
+      "technologies": [
+        "nextjs"
+      ],
+      "languages": [],
+      "runMode": "builtin",
+      "targetFiles": [],
+      "args": [],
+      "outputMode": "stdout",
+      "parser": "builtin",
+      "successExitCodes": [
+        0
+      ],
+      "findingExitCodes": [
+        1
+      ],
+      "timeoutSeconds": 600,
+      "network": "none",
+      "licenseRef": "builtin",
+      "integrationStatus": "implemented-unexecuted",
+      "installers": {},
+      "entryFunction": "Invoke-NextJsAudit",
+      "builtin": true,
+      "notes": "Own code (src/Audit.NextJs.ps1)."
+    }
+  ]
+}

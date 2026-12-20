@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "profiles": [
+    {
+      "id": "standard",
+      "label": "Standard",
+      "description": "Dependencies, secrets and the built-in Node.js and Next.js checks.",
+      "categories": [
+        "Dependencies",
+        "Secrets"
+      ],
+      "include": [
+        "w3pals-nextjs-config"
+      ],
+      "preferOneDependencyScanner": false
+    },
+    {
+      "id": "full",
+      "label": "Full",
+      "description": "Every applicable open-source scanner except GitHub posture and the host audit.",
+      "categories": [
+        "Dependencies",
+        "Secrets",
+        "SAST",
+        "Infrastructure"
+      ],
+      "include": []
+    },
+    {
+      "id": "dependency",
+      "label": "Dependency",
+      "description": "Dependency vulnerability scanners only.",
+      "categories": [
+        "Dependencies"
+      ],
+      "include": []
+    },
+    {
+      "id": "secret",
+      "label": "Secret",
+      "description": "Secret scanners only.",
+      "categories": [
+        "Secrets"
+      ],
+      "include": []
+    },
+    {
+      "id": "source-code",
+      "label": "Source code",
+      "description": "Static analysis only.",
+      "categories": [
+        "SAST"
+      ],
+      "include": []
+    },
+    {
+      "id": "infrastructure",
+      "label": "Infrastructure",
+      "description": "IaC and container configuration scanners.",
+      "categories": [
+        "Infrastructure"
+      ],
+      "include": []
+    },
+    {
+      "id": "github-posture",
+      "label": "GitHub posture",
+      "description": "OpenSSF Scorecard and Legitify. Read the token notes before enabling Legitify.",
+      "categories": [
+        "GitHub"
+      ],
+      "include": []
+    },
+    {
+      "id": "custom",
+      "label": "Custom",
+      "description": "Choose scanners by ID.",
+      "categories": [],
+      "include": [],
+      "custom": true
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "paths": {
+    "outputRoot": "~/w3pals-audit",
+    "toolsDir": "~/.w3pals-auditor/tools",
+    "mirrorsDirName": "mirrors",
+    "reportsDirName": "reports"
+  },
+  "privacy": {
+    "allowAdvisoryNetwork": true,
+    "description": "When false, scanners tagged network=advisory-lookup are marked skipped instead of sending package names and versions to advisory services.",
+    "redactEvidence": true,
+    "showSecretsOverrideAllowed": false,
+    "telemetry": "none"
+  },
+  "execution": {
+    "timeoutSecondsDefault": 600,
+    "maxParallelRepositories": 1,
+    "allowBuildToolchainScanners": false,
+    "cloneDepth": "mirror"
+  },
+  "reports": {
+    "formats": [
+      "json",
+      "csv",
+      "html"
+    ],
+    "csvEncoding": "utf-8",
+    "protectCsvFormulas": true
+  },
+  "github": {
+    "readOnly": true,
+    "neverWrite": true,
+    "tokenSource": "gh auth (environment only)"
+  },
+  "hostAudit": {
+    "requireExplicitAuthorization": true,
+    "authorizationPhrase": "I AUTHORIZE HOST AUDIT"
+  }
+}

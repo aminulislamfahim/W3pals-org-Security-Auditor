@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "note": "Excluded tools are never installed, executed or recommended by this project.",
+  "excluded": [
+    {
+      "id": "terrascan",
+      "name": "Terrascan",
+      "reason": "Upstream repository archived and reported to have unpatched SSRF vulnerabilities (CVE-2026-47357, CVE-2026-47358) in search results read on 2026-12-15. Use Checkov, KICS or Trivy instead.",
+      "category": "unmaintained",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "codeql",
+      "name": "CodeQL CLI",
+      "reason": "The CLI licence restricts use; licensing for scanning private organization code was not verified, and the project policy excludes tools with unclear licensing.",
+      "category": "licence-unclear",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "semgrep-registry-rules",
+      "name": "Semgrep registry and Pro rules",
+      "reason": "Semgrep-maintained rules are under the Semgrep Rules License v1.0 (internal business use only, not open source). Only the LGPL engine is used, with locally authored rules.",
+      "category": "licence-restricted",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "semgrep-cloud",
+      "name": "Semgrep AppSec Platform / Pro engine",
+      "reason": "Commercial hosted service.",
+      "category": "paid",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "trufflehog-verification",
+      "name": "TruffleHog credential verification and Enterprise",
+      "reason": "Verification sends discovered secrets to provider APIs. The OSS scanner is used only with --no-verification.",
+      "category": "privacy",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "gitleaks-action",
+      "name": "Gitleaks GitHub Action",
+      "reason": "Requires an organization licence key and contacts a licence service. The CLI is used instead.",
+      "category": "licence-key",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "snyk",
+      "name": "Snyk (CLI, Code, Open Source)",
+      "reason": "Freemium; scanning depends on a hosted service and account.",
+      "category": "freemium",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "sonarqube",
+      "name": "SonarQube / SonarCloud / SonarLint connected mode",
+      "reason": "Commercial editions and hosted service; server component required.",
+      "category": "paid-or-server",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "checkmarx-one",
+      "name": "Checkmarx One / CxSAST",
+      "reason": "Commercial. Only the separate KICS open-source project is used.",
+      "category": "paid",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "github-advanced-security",
+      "name": "GitHub Advanced Security / Dependabot alerts API as a scanner",
+      "reason": "Paid for private repositories.",
+      "category": "paid",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "veracode",
+      "name": "Veracode",
+      "reason": "Commercial.",
+      "category": "paid",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "fortify",
+      "name": "Fortify",
+      "reason": "Commercial.",
+      "category": "paid",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "mend",
+      "name": "Mend (WhiteSource)",
+      "reason": "Commercial.",
+      "category": "paid",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "black-duck",
+      "name": "Black Duck",
+      "reason": "Commercial.",
+      "category": "paid",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "aikido",
+      "name": "Aikido, Socket, Endor Labs and similar hosted platforms",
+      "reason": "Hosted services; repository data would leave the machine.",
+      "category": "hosted",
+      "verifiedOn": "2026-12-15"
+    },
+    {
+      "id": "lynis-enterprise",
+      "name": "Lynis Enterprise",
+      "reason": "Paid product. Only the GPLv3 Lynis edition is used.",
+      "category": "paid",
+      "verifiedOn": "2026-12-15"
+    }
+  ]
+}

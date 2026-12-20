@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "policy": "Only genuinely open-source tools that run locally with no mandatory paid service. If licensing is unclear the tool is excluded.",
+  "verifiedOn": "2026-12-15",
+  "tools": [
+    {
+      "toolId": "osv-scanner",
+      "name": "OSV-Scanner",
+      "url": "https://google.github.io/osv-scanner/",
+      "repository": "https://github.com/google/osv-scanner",
+      "licenseName": "Apache-2.0",
+      "licenseUrl": "https://github.com/google/osv-scanner/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "Apache-2.0 per Homebrew, SUSE package hub, pkg.go.dev and ecosyste.ms listings"
+      },
+      "notes": "Queries api.osv.dev with package names and versions only (free public API). Offline databases are supported."
+    },
+    {
+      "toolId": "trivy",
+      "name": "Trivy",
+      "url": "https://trivy.dev",
+      "repository": "https://github.com/aquasecurity/trivy",
+      "licenseName": "Apache-2.0",
+      "licenseUrl": "https://github.com/aquasecurity/trivy/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "Apache-2.0 per trivy.dev, pkg.go.dev, Aqua announcement"
+      },
+      "notes": "Downloads its advisory database from a public registry; no repository content is uploaded."
+    },
+    {
+      "toolId": "grype",
+      "name": "Grype",
+      "url": "https://oss.anchore.com/docs/guides/vulnerability/",
+      "repository": "https://github.com/anchore/grype",
+      "licenseName": "Apache-2.0",
+      "licenseUrl": "https://github.com/anchore/grype/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "Apache-2.0 per project README, anchore.com, pkg.go.dev"
+      },
+      "notes": "Downloads a vulnerability database; the commercial Anchore Enterprise product is separate and not used."
+    },
+    {
+      "toolId": "npm-audit",
+      "name": "npm audit",
+      "url": "https://docs.npmjs.com/cli/commands/npm-audit",
+      "repository": "https://github.com/npm/cli",
+      "licenseName": "Artistic-2.0",
+      "licenseUrl": "https://github.com/npm/cli/blob/latest/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "npm-metadata",
+        "evidence": "license field of the npm package read from the registry this session"
+      },
+      "notes": "Sends package names and versions to the configured registry audit endpoint."
+    },
+    {
+      "toolId": "pnpm-audit",
+      "name": "pnpm audit",
+      "url": "https://pnpm.io/cli/audit",
+      "repository": "https://github.com/pnpm/pnpm",
+      "licenseName": "MIT",
+      "licenseUrl": "https://github.com/pnpm/pnpm/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "npm-metadata",
+        "evidence": "license field of the npm package read from the registry this session"
+      },
+      "notes": "Sends package names and versions to the registry audit endpoint."
+    },
+    {
+      "toolId": "yarn-audit",
+      "name": "yarn audit (Yarn 1.x)",
+      "url": "https://classic.yarnpkg.com/lang/en/docs/cli/audit/",
+      "repository": "https://github.com/yarnpkg/yarn",
+      "licenseName": "BSD-2-Clause",
+      "licenseUrl": "https://github.com/yarnpkg/yarn/blob/master/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "npm-metadata",
+        "evidence": "yarn 1.x license field read from the npm registry this session"
+      },
+      "notes": "Sends package names and versions to the registry audit endpoint. Yarn 2+ uses a different command and is not covered."
+    },
+    {
+      "toolId": "pip-audit",
+      "name": "pip-audit",
+      "url": "https://pypi.org/project/pip-audit/",
+      "repository": "https://github.com/pypa/pip-audit",
+      "licenseName": "Apache-2.0",
+      "licenseUrl": "https://github.com/pypa/pip-audit/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "pip-metadata",
+        "evidence": "Apache Software License classifier from installed package metadata"
+      },
+      "notes": "Queries the PyPI JSON API (or OSV) with package names and versions."
+    },
+    {
+      "toolId": "cargo-audit",
+      "name": "cargo-audit",
+      "url": "https://crates.io/crates/cargo-audit",
+      "repository": "https://github.com/rustsec/rustsec",
+      "licenseName": "Apache-2.0 OR MIT",
+      "licenseUrl": "https://github.com/rustsec/rustsec/blob/main/LICENSE-MIT",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "crates-metadata",
+        "evidence": "license field reported by cargo info this session"
+      },
+      "notes": "Fetches the RustSec advisory database (git)."
+    },
+    {
+      "toolId": "govulncheck",
+      "name": "govulncheck",
+      "url": "https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck",
+      "repository": "https://go.googlesource.com/vuln",
+      "licenseName": "BSD-3-Clause",
+      "licenseUrl": "https://go.googlesource.com/vuln/+/refs/heads/master/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "README states Go sources are under the BSD-style LICENSE file; database content is CC-BY-4.0"
+      },
+      "notes": "Queries vuln.go.dev with module paths. Needs the Go toolchain and loads packages, so it is gated behind allowBuildToolchainScanners."
+    },
+    {
+      "toolId": "composer-audit",
+      "name": "Composer audit",
+      "url": "https://getcomposer.org/doc/03-cli.md#audit",
+      "repository": "https://github.com/composer/composer",
+      "licenseName": "MIT",
+      "licenseUrl": "https://github.com/composer/composer/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "getcomposer.org states Composer is released under the MIT license"
+      },
+      "notes": "Queries the Packagist security advisories API with package names. Not exercised in this build environment (Packagist unreachable)."
+    },
+    {
+      "toolId": "bundler-audit",
+      "name": "bundler-audit",
+      "url": "https://github.com/rubysec/bundler-audit",
+      "repository": "https://github.com/rubysec/bundler-audit",
+      "licenseName": "GPL-3.0-or-later",
+      "licenseUrl": "https://github.com/rubysec/bundler-audit/blob/master/COPYING.txt",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "RubyGems and the project README state GPL-3.0-or-later"
+      },
+      "notes": "Uses a local copy of ruby-advisory-db updated via git. Copyleft applies to redistribution of the tool, not to scanning."
+    },
+    {
+      "toolId": "gitleaks",
+      "name": "Gitleaks",
+      "url": "https://github.com/gitleaks/gitleaks",
+      "repository": "https://github.com/gitleaks/gitleaks",
+      "licenseName": "MIT",
+      "licenseUrl": "https://github.com/gitleaks/gitleaks/blob/master/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "MIT per GitLab/Kali packaging, SourceForge mirror and dev.co. The separate gitleaks-action needs an organization licence key and is NOT used."
+      },
+      "notes": "The CLI is fully local. Maintainer notes the project is feature complete and receives security patches only."
+    },
+    {
+      "toolId": "trufflehog",
+      "name": "TruffleHog (OSS)",
+      "url": "https://github.com/trufflesecurity/trufflehog",
+      "repository": "https://github.com/trufflesecurity/trufflehog",
+      "licenseName": "AGPL-3.0",
+      "licenseUrl": "https://github.com/trufflesecurity/trufflehog/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "AGPL-3.0 per project README and Debian copyright file"
+      },
+      "notes": "Verification is on by default and calls provider APIs with the discovered secret. The auditor always passes --no-verification and --no-update."
+    },
+    {
+      "toolId": "detect-secrets",
+      "name": "detect-secrets",
+      "url": "https://github.com/Yelp/detect-secrets",
+      "repository": "https://github.com/Yelp/detect-secrets",
+      "licenseName": "Apache-2.0",
+      "licenseUrl": "https://github.com/Yelp/detect-secrets/blob/master/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "pip-metadata",
+        "evidence": "Apache Software License classifier from installed package metadata"
+      },
+      "notes": "Network verification of some secret types is on by default (observed: it contacted sts.amazonaws.com). The auditor always passes --no-verify."
+    },
+    {
+      "toolId": "semgrep",
+      "name": "Semgrep Community Edition (engine)",
+      "url": "https://semgrep.dev/docs/",
+      "repository": "https://github.com/semgrep/semgrep",
+      "licenseName": "LGPL-2.1-or-later",
+      "licenseUrl": "https://github.com/semgrep/semgrep/blob/develop/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "pip-metadata",
+        "evidence": "License-Expression read from installed package metadata. The Semgrep-maintained rule registry is under the Semgrep Rules License v1.0 (internal business use only) and is NOT used."
+      },
+      "notes": "Runs with locally authored rules only, --metrics=off, and never --config auto or registry packs."
+    },
+    {
+      "toolId": "bandit",
+      "name": "Bandit",
+      "url": "https://bandit.readthedocs.io/",
+      "repository": "https://github.com/PyCQA/bandit",
+      "licenseName": "Apache-2.0",
+      "licenseUrl": "https://github.com/PyCQA/bandit/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "pip-metadata",
+        "evidence": "License field from installed package metadata"
+      },
+      "notes": "Fully local."
+    },
+    {
+      "toolId": "ruff",
+      "name": "Ruff",
+      "url": "https://docs.astral.sh/ruff/",
+      "repository": "https://github.com/astral-sh/ruff",
+      "licenseName": "MIT",
+      "licenseUrl": "https://github.com/astral-sh/ruff/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "pip-metadata",
+        "evidence": "License field from installed package metadata"
+      },
+      "notes": "Fully local. Only the flake8-bandit (S) rules are selected."
+    },
+    {
+      "toolId": "eslint-security",
+      "name": "ESLint + eslint-plugin-security + eslint-plugin-no-unsanitized",
+      "url": "https://eslint.org/",
+      "repository": "https://github.com/eslint/eslint",
+      "licenseName": "MIT; Apache-2.0; MPL-2.0",
+      "licenseUrl": "https://github.com/eslint/eslint/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "npm-metadata",
+        "evidence": "eslint MIT, eslint-plugin-security Apache-2.0, eslint-plugin-no-unsanitized MPL-2.0, typescript-eslint MIT, read from npm registry metadata this session"
+      },
+      "notes": "Fully local. Plugins are installed into the auditor tool directory, never into scanned repositories."
+    },
+    {
+      "toolId": "pmd",
+      "name": "PMD",
+      "url": "https://pmd.github.io/",
+      "repository": "https://github.com/pmd/pmd",
+      "licenseName": "BSD-style",
+      "licenseUrl": "https://github.com/pmd/pmd/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "BSD-style per README, Maven Central POM and Wikipedia"
+      },
+      "notes": "Fully local. Runs on source files only."
+    },
+    {
+      "toolId": "spotbugs",
+      "name": "SpotBugs",
+      "url": "https://spotbugs.github.io/",
+      "repository": "https://github.com/spotbugs/spotbugs",
+      "licenseName": "LGPL-2.1",
+      "licenseUrl": "https://github.com/spotbugs/spotbugs/blob/master/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "LGPL-2.1 per Maven Central POM, GitHub topic listing and ecosyste.ms"
+      },
+      "notes": "Analyses compiled bytecode. The auditor never builds untrusted repositories, so it only runs on prebuilt class directories already present."
+    },
+    {
+      "toolId": "checkov",
+      "name": "Checkov",
+      "url": "https://www.checkov.io/",
+      "repository": "https://github.com/bridgecrewio/checkov",
+      "licenseName": "Apache-2.0",
+      "licenseUrl": "https://github.com/bridgecrewio/checkov/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "pip-metadata",
+        "evidence": "Apache License 2.0 from installed package metadata"
+      },
+      "notes": "Local scan. Run with BC_SKIP_MAPPING=TRUE and --skip-download; no Prisma Cloud or Bridgecrew API key is used."
+    },
+    {
+      "toolId": "trivy-config",
+      "name": "Trivy (misconfiguration scanner)",
+      "url": "https://trivy.dev",
+      "repository": "https://github.com/aquasecurity/trivy",
+      "licenseName": "Apache-2.0",
+      "licenseUrl": "https://github.com/aquasecurity/trivy/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "Same binary and licence as the trivy entry"
+      },
+      "notes": "Local scan of IaC files."
+    },
+    {
+      "toolId": "kics",
+      "name": "KICS",
+      "url": "https://kics.io/",
+      "repository": "https://github.com/Checkmarx/kics",
+      "licenseName": "Apache-2.0",
+      "licenseUrl": "https://github.com/Checkmarx/kics/blob/master/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "Apache-2.0 per pkg.go.dev for v1.x releases; Checkmarx describes KICS as free and open source. The v2 module page read this session did not show the licence text."
+      },
+      "notes": "Local scan. Distinct from the commercial Checkmarx One platform, which is not used."
+    },
+    {
+      "toolId": "scorecard",
+      "name": "OpenSSF Scorecard",
+      "url": "https://scorecard.dev",
+      "repository": "https://github.com/ossf/scorecard",
+      "licenseName": "Apache-2.0",
+      "licenseUrl": "https://github.com/ossf/scorecard/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "Apache-2.0 per Wiz overview and pkg.go.dev listing"
+      },
+      "notes": "Reads repository metadata from the GitHub API with the user token. Some checks consult api.osv.dev."
+    },
+    {
+      "toolId": "legitify",
+      "name": "Legitify",
+      "url": "https://github.com/Legit-Labs/legitify",
+      "repository": "https://github.com/Legit-Labs/legitify",
+      "licenseName": "Apache-2.0",
+      "licenseUrl": "https://github.com/Legit-Labs/legitify/blob/main/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "Apache-2.0 per ecosyste.ms and dev.co listings; last upstream push seen was March 2025"
+      },
+      "notes": "Needs a token with broad organization read scopes for some policies, which conflicts with strict least privilege; use at your discretion. The commercial Legit Security platform is not used."
+    },
+    {
+      "toolId": "lynis",
+      "name": "Lynis (open-source edition)",
+      "url": "https://cisofy.com/lynis/",
+      "repository": "https://github.com/CISOfy/lynis",
+      "licenseName": "GPL-3.0",
+      "licenseUrl": "https://github.com/CISOfy/lynis/blob/master/LICENSE",
+      "localExecutionSupported": true,
+      "paidServicesMandatory": false,
+      "functionalityAvailableWithoutPayment": true,
+      "inclusionDecision": "included",
+      "verification": {
+        "date": "2026-12-15",
+        "method": "web-search",
+        "evidence": "GPLv3 per CISOfy legal page and repository; Lynis Enterprise is a separate paid product and is not used"
+      },
+      "notes": "Host-level audit. Separate module, Linux only, explicit authorization required, never part of an organization audit."
+    }
+  ]
+}

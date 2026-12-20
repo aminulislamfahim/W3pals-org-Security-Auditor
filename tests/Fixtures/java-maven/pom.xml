@@ -1,0 +1,2 @@
+<project><modelVersion>4.0.0</modelVersion><groupId>x</groupId><artifactId>synthetic</artifactId><version>1</version>
+<dependencies><dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-starter-web</artifactId><version>2.5.0</version></dependency></dependencies></project>

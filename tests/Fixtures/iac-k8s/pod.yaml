@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: synthetic}
+spec:
+  containers:
+  - name: c
+    image: nginx:latest
+    securityContext: {privileged: true}

@@ -1,0 +1,1 @@
+{"name":"synthetic/php","require":{"php":">=7.4","symfony/http-kernel":"4.4.0","laravel/framework":"^8.0"}}
