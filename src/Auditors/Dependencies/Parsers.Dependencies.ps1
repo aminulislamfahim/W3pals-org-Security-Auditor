@@ -1,6 +1,6 @@
 # Native-output parsers for dependency scanners. Each returns an array of raw-finding hashtables.
 # Status of each parser is recorded in config/scanner-registry.json (integrationStatus).
-if (-not $script:ParserMap) { $script:ParserMap = @{} }
+if ($null -eq (Get-Variable -Name ParserMap -Scope Script -ErrorAction Ignore)) { $script:ParserMap = @{} }
 
 function ConvertFrom-NpmAuditOutput {
     # Captured real npm audit v2 output; the v1 'advisories' shape (older npm/pnpm) is handled from documentation.
