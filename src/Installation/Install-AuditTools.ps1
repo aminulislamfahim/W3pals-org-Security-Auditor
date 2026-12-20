@@ -148,9 +148,17 @@ function Install-AuditTools {
                 $r = Invoke-ScannerProcess -FilePath (Get-Command $p.Plan.Command -CommandType Application | Select-Object -First 1).Source -Arguments $p.Plan.Arguments -Environment $envMap -TimeoutSeconds 1800
                 $ok = ($r.ExitCode -eq 0 -and -not $r.TimedOut)
                 if (-not $ok) { $msg = Protect-Text $r.StdErr 300 }
-                if ($ok -and $p.Plan.PostCopy) {
-                    $dst = Join-Path (Get-ToolsDir) $p.Plan.PostCopy
-                    Copy-Item -LiteralPath (Join-Path (Get-W3palsRoot) 'config/rules/eslint/eslint.config.cjs') -Destination $dst -Force
+                $postCopyProperty = $p.Plan.PSObject.Properties['PostCopy']
+
+                if ($ok -and $null -ne $postCopyProperty -and $postCopyProperty.Value) {
+                    $dst = Join-Path (Get-ToolsDir) $postCopyProperty.Value
+                    $sourceConfig = Join-Path (Get-W3palsRoot) 'config/rules/eslint/eslint.config.cjs'
+                
+                    if (-not (Test-Path -LiteralPath $sourceConfig -PathType Leaf)) {
+                        throw "Required ESLint configuration file not found: $sourceConfig"
+                    }
+                
+                    Copy-Item -LiteralPath $sourceConfig -Destination $dst -Force
                 }
                 if ($ok -and $p.Tool.Id -eq 'bundler-audit') { [void](Invoke-ScannerProcess -FilePath (Resolve-ToolExecutable -Scanner $p.Scanner) -Arguments @('update') -TimeoutSeconds 300) }
             }
