@@ -1,6 +1,9 @@
 # Finding normalization, severity mapping and redaction.
 
-if (-not $script:ParserMap) { $script:ParserMap = @{} }
+# Initialize the scanner parser registry.
+$script:ParserMap = @{}
+
+# this line had problem so I edited it if (-not $script:ParserMap) { $script:ParserMap = @{} }
 
 function Get-SafeProp {
     <# Null-safe nested property access: Get-SafeProp $obj 'a' 'b' #>
