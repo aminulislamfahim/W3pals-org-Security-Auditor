@@ -21,7 +21,8 @@ function Get-InstallerPlan {
         return [pscustomobject]@{ Kind = 'pipx'; Command = 'pipx'; Arguments = @($verb, $inst.pipx.package); Env = @{}; Note = '' }
     }
     if ((& $has 'pip') -and ((Test-CommandAvailable 'python3') -or (Test-CommandAvailable 'python'))) {
-        $py = if (Test-CommandAvailable 'python3') { 'python3' } else { 'python' }
+        # On Windows 'python3' is often a Microsoft Store stub that does nothing; prefer 'python' there.
+        $py = if ((Test-CommandAvailable 'python3') -and -not ($IsWindows -and (Test-CommandAvailable 'python'))) { 'python3' } else { 'python' }
         $a = @('-m', 'pip', 'install', '--user'); if ($Upgrade) { $a += '--upgrade' }; $a += $inst.pip.package
         return [pscustomobject]@{ Kind = 'pip'; Command = $py; Arguments = $a; Env = @{}; Note = 'user install; consider pipx for isolation' }
     }
@@ -149,15 +150,10 @@ function Install-AuditTools {
                 $ok = ($r.ExitCode -eq 0 -and -not $r.TimedOut)
                 if (-not $ok) { $msg = Protect-Text $r.StdErr 300 }
                 $postCopyProperty = $p.Plan.PSObject.Properties['PostCopy']
-
                 if ($ok -and $null -ne $postCopyProperty -and $postCopyProperty.Value) {
                     $dst = Join-Path (Get-ToolsDir) $postCopyProperty.Value
                     $sourceConfig = Join-Path (Get-W3palsRoot) 'config/rules/eslint/eslint.config.cjs'
-                
-                    if (-not (Test-Path -LiteralPath $sourceConfig -PathType Leaf)) {
-                        throw "Required ESLint configuration file not found: $sourceConfig"
-                    }
-                
+                    if (-not (Test-Path -LiteralPath $sourceConfig -PathType Leaf)) { throw "Required ESLint configuration file not found: $sourceConfig" }
                     Copy-Item -LiteralPath $sourceConfig -Destination $dst -Force
                 }
                 if ($ok -and $p.Tool.Id -eq 'bundler-audit') { [void](Invoke-ScannerProcess -FilePath (Resolve-ToolExecutable -Scanner $p.Scanner) -Arguments @('update') -TimeoutSeconds 300) }
