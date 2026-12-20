@@ -79,13 +79,20 @@ gh auth status
 # Part 2 — Installation
 
 ## Step 1. Get the project
-Unzip `W3pals-org-Security-Auditor.zip` somewhere easy, for example `Documents`. You will get a folder called `W3pals-org-Security-Auditor`.
+Either of these works:
+- **From a ZIP file:** right-click `W3pals-org-Security-Auditor.zip` → **Extract All** → extract into `Documents`.
+- **From GitHub:** on your repository page click **Code → Download ZIP**, then Extract All. The folder is then called `W3pals-org-Security-Auditor-main` (with `-main`). That is fine.
+
+Windows often creates a folder **inside** a folder. The right one is the folder that **directly contains** `README.md`, `scripts`, `src` and `config`.
 
 ## Step 2. Open PowerShell 7 inside that folder
-- **Windows:** open the folder in File Explorer, click the address bar, type `pwsh`, press Enter.
-- **macOS / Linux:** open Terminal and run `cd path/to/W3pals-org-Security-Auditor`, then `pwsh`.
+Open the folder in File Explorer, click the address bar, type `pwsh`, press Enter. A PowerShell 7 window opens already inside the folder.
 
-You should see a prompt starting with `PS`.
+Or open PowerShell 7 yourself and type (use your own folder name):
+```powershell
+cd "$HOME\Documents\W3pals-org-Security-Auditor-main"
+```
+**Check you are in the right place.** Run `dir`. You must see `README.md`, `scripts`, `src`, `config`. If you do not, you are one folder too high or too low: use `cd` to move. Every command below only works from this folder.
 
 ## Step 3. (Windows only) allow scripts for this window
 ```powershell
@@ -97,7 +104,9 @@ This only lasts until you close the window.
 ```powershell
 ./scripts/Install-W3palsAuditor.ps1 -CheckOnly
 ```
-You get a table. `Installed = False` means that scanner is missing. Missing scanners are fine: they are reported as **not_installed** in the report (never as "clean").
+You get a table with one row per scanner. `Installed = False` just means that scanner is missing. That is normal on a fresh computer. Missing scanners are shown as **not_installed** in the report, never as "clean".
+
+If this step prints a red error instead of a table, copy the whole message (including the file name and line number) and report it. Do not try to edit the scripts yourself.
 
 ## Step 5. Install the scanners you want
 Start small. Secrets and dependencies give the most value:
@@ -115,6 +124,8 @@ Other options:
 ./scripts/Install-W3palsAuditor.ps1 -All                      # everything
 ```
 Some tools install through Python (`pip`), Node (`npm`) or Go. If a tool needs one of these and you do not have it, the installer tells you.
+
+**After installing, check again** with `./scripts/Install-W3palsAuditor.ps1 -CheckOnly`. The tool should now show `Installed = True`. If it still shows False, close PowerShell, open a new window, go back to the folder and check again: Windows only sees newly installed programs in a new window.
 
 ## Step 6. Run the self-test
 ```powershell
@@ -232,7 +243,7 @@ Secret values are always hidden as `[REDACTED]`. If you find a leaked secret, ro
 
 ---
 
-# Part 5 — Common problems
+# Part 5 — Common problems and known limits
 
 | Problem | Fix |
 |---|---|
@@ -244,7 +255,15 @@ Secret values are always hidden as `[REDACTED]`. If you find a leaked secret, ro
 | A scanner says **not_installed** | Run the installer for it (Step 5) |
 | A scanner says **failed** | See the log in `logs/` inside the report folder. Its output format may not match what the tool expects; please report it |
 | **timed_out** | Raise that scanner's `timeoutSeconds` in `config/scanner-registry.json` |
-| A script stops with a PowerShell error | The code has never been run by its author; please send the error line |
+| "The variable ... cannot be retrieved because it has not been set", or "property ... cannot be found" | You have an older copy of the project. Get the latest ZIP, or see `docs/PATCH-2026-12-20.md` for the exact files to replace |
+| A tool installed with `pip` still shows `Installed = False` | Windows keeps pip programs in a folder that is not on PATH. The latest version looks there automatically; also try a new PowerShell window |
+| A script stops with another PowerShell error | The code has never been run by its author; please send the whole error text |
+
+**Known limits (be aware before relying on results):**
+- Several scanner integrations follow documentation only and were never run; see `docs/TOOL-INVENTORY.md`. If one shows `failed`, that part was not checked.
+- Legitify has no parser yet and always reports `failed`.
+- Windows `.cmd` programs (for example `npm`) may fail on unusual arguments.
+- The code is young: treat your first scans as a trial, and compare a few results with the tools' own output.
 
 More detail: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
 
