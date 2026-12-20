@@ -1,5 +1,5 @@
 # Parsers for GitHub posture scanners.
-if (-not $script:ParserMap) { $script:ParserMap = @{} }
+if ($null -eq (Get-Variable -Name ParserMap -Scope Script -ErrorAction Ignore)) { $script:ParserMap = @{} }
 
 function ConvertFrom-ScorecardOutput {
     # Documentation-based (Scorecard JSON). Not run during development.
