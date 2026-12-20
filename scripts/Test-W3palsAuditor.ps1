@@ -6,7 +6,8 @@
 #>
 [CmdletBinding()]
 param([switch]$SkipPester)
-Set-StrictMode -Version 3.0
+# Version 1.0 on purpose: reading an optional JSON setting that is absent must give $null, not an error.
+Set-StrictMode -Version 1.0
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 . (Join-Path $root 'src/Load.ps1')
