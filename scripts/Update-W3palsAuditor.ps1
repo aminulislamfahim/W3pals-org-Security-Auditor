@@ -7,7 +7,8 @@
 #>
 [CmdletBinding()]
 param([string[]]$Id, [string[]]$Category, [switch]$All, [switch]$Yes)
-Set-StrictMode -Version 3.0
+# Version 1.0 on purpose: reading an optional JSON setting that is absent must give $null, not an error.
+Set-StrictMode -Version 1.0
 $ErrorActionPreference = 'Stop'
 . (Join-Path (Split-Path -Parent $PSScriptRoot) 'src/Load.ps1')
 Initialize-W3palsAuditor -Root (Split-Path -Parent $PSScriptRoot)
