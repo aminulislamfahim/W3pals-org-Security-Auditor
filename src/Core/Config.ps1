@@ -105,7 +105,7 @@ function Resolve-ToolExecutable {
     if ($Scanner.builtin) { return 'builtin' }
     $tools = Get-ToolsDir
     $isWin = $IsWindows -or $PSVersionTable.PSEdition -eq 'Desktop'
-    if (Get-ScannerPropertyValue -Scanner $Scanner -Name 'toolDirExecutable' -DefaultValue $null) {
+        if ($Scanner.toolDirExecutable) {
         $p = Join-Path $tools $Scanner.toolDirExecutable
         foreach ($c in @($p, "$p.cmd", "$p.exe")) { if (Test-Path -LiteralPath $c -PathType Leaf) { return $c } }
     }
